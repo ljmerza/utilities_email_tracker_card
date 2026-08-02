@@ -1,12 +1,46 @@
 ## Utilities Email Tracker Card
 
+[![HACS Custom](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://github.com/hacs/integration)
+[![Validate](https://github.com/ljmerza/utilities_email_tracker_card/actions/workflows/validate.yml/badge.svg)](https://github.com/ljmerza/utilities_email_tracker_card/actions/workflows/validate.yml)
+[![Release](https://github.com/ljmerza/utilities_email_tracker_card/actions/workflows/release.yml/badge.svg)](https://github.com/ljmerza/utilities_email_tracker_card/actions/workflows/release.yml)
+[![GitHub release](https://img.shields.io/github/v/release/ljmerza/utilities_email_tracker_card)](https://github.com/ljmerza/utilities_email_tracker_card/releases)
+
 A minimal Lovelace card for surfacing the most recent bill discovered by the
 Utilities Email Tracker integration. The card highlights the provider, masked
 account number, billing period, due date, and amount due.
 
 <img src="card.png" alt="Utilities Email Tracker Card Screenshot" width="400"/>
 
+### Requires the Utilities Email Tracker integration
+
+This card only renders data — it does not read any email on its own. Install
+the companion integration first:
+
+**[ljmerza/utilities_email_tracker](https://github.com/ljmerza/utilities_email_tracker)**
+
+It polls an IMAP mailbox, parses utility-bill emails (and PDF attachments), and
+exposes a `sensor.<your_email>_utility_bills` entity whose `bills` attribute
+this card reads. The integration is available in the HACS default store — search
+for **Utilities Email Tracker** under Integrations.
+
 ### Installation
+
+#### HACS (custom repository)
+
+This card is [pending inclusion](https://github.com/hacs/default/pull/7439) in
+the HACS default store. Until it is merged, add it as a custom repository:
+
+1. In Home Assistant, open **HACS**.
+2. Click the ⋮ menu (top right) → **Custom repositories**.
+3. Add `https://github.com/ljmerza/utilities_email_tracker_card` with type
+   **Dashboard** (called **Lovelace** or **Plugin** in older HACS versions).
+4. Search for **Utilities Email Tracker Card**, then click **Download**.
+5. Reload your browser (a hard refresh may be needed to clear the old bundle).
+
+HACS registers the dashboard resource for you. If your dashboard is in YAML
+mode, add the resource manually as shown below.
+
+#### Manual
 
 Copy `utilities-email-tracker-card.js` into your Home Assistant `www`
 directory (for example: `/config/www/utilities-email-tracker-card.js`) and add

@@ -1,4 +1,18 @@
-const CARD_VERSION = "0.1.0";
+const CARD_VERSION = "1.0.3";
+
+const UET_HTML_ESCAPES = {
+  "&": "&amp;",
+  "<": "&lt;",
+  ">": "&gt;",
+  '"': "&quot;",
+  "'": "&#39;",
+};
+
+// Bill values originate from email subjects, sender names, and PDF text, so
+// they are untrusted and must be escaped before reaching innerHTML.
+const escapeHtml = (value) =>
+  String(value ?? "").replace(/[&<>"']/g, (char) => UET_HTML_ESCAPES[char]);
+
 const UET_VALID_FIELDS = [
   "amount_due",
   "due_date",
@@ -166,7 +180,9 @@ class UtilitiesEmailTrackerCard extends HTMLElement {
     const stateObj = this._hass.states[this._config.entity];
 
     if (!stateObj) {
-      this._card.innerHTML = `<div class="uet-empty">Entity ${this._config.entity} not found</div>`;
+      this._card.innerHTML = `<div class="uet-empty">Entity ${escapeHtml(
+        this._config.entity
+      )} not found</div>`;
       this._card.setAttribute("header", title);
       return;
     }
@@ -194,8 +210,8 @@ class UtilitiesEmailTrackerCard extends HTMLElement {
   _renderRow(label, value) {
     return `
       <div>
-        <div class="uet-label">${label}</div>
-        <div class="uet-value">${value}</div>
+        <div class="uet-label">${escapeHtml(label)}</div>
+        <div class="uet-value">${escapeHtml(value)}</div>
       </div>
     `;
   }
@@ -328,13 +344,15 @@ class UtilitiesEmailTrackerCard extends HTMLElement {
       .filter(Boolean);
 
     const statusBadge = status
-      ? `<div class="uet-status ${status === "overdue" ? "overdue" : ""}">${status}</div>`
+      ? `<div class="uet-status ${
+          status === "overdue" ? "overdue" : ""
+        }">${escapeHtml(status)}</div>`
       : "";
 
     return `
       <div class="uet-bill">
         <div class="uet-bill-header">
-          <div class="uet-bill-provider">${provider}</div>
+          <div class="uet-bill-provider">${escapeHtml(provider)}</div>
           ${statusBadge}
         </div>
         ${
