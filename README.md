@@ -37,3 +37,9 @@ address to target the correct bill.
 
 The card automatically formats dates using your Home Assistant locale and
 displays the first matching bill based on your filter or index.
+
+---
+
+Enjoy my work? Help me out for a couple of :beers: or a :coffee:!
+
+<a href="https://www.buymeacoffee.com/JMISm06AD"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me A Coffee" height="41" width="174"></a>
