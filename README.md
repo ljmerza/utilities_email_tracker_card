@@ -2,7 +2,7 @@
 
 [![HACS Custom](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://github.com/hacs/integration)
 [![Validate](https://github.com/ljmerza/utilities_email_tracker_card/actions/workflows/validate.yml/badge.svg)](https://github.com/ljmerza/utilities_email_tracker_card/actions/workflows/validate.yml)
-[![Release](https://github.com/ljmerza/utilities_email_tracker_card/actions/workflows/release.yml/badge.svg)](https://github.com/ljmerza/utilities_email_tracker_card/actions/workflows/release.yml)
+[![Release](https://github.com/ljmerza/utilities_email_tracker_card/actions/workflows/release.yaml/badge.svg)](https://github.com/ljmerza/utilities_email_tracker_card/actions/workflows/release.yaml)
 [![GitHub release](https://img.shields.io/github/v/release/ljmerza/utilities_email_tracker_card)](https://github.com/ljmerza/utilities_email_tracker_card/releases)
 
 A minimal Lovelace card for surfacing the most recent bill discovered by the
@@ -71,6 +71,18 @@ address to target the correct bill.
 
 The card automatically formats dates using your Home Assistant locale and
 displays the first matching bill based on your filter or index.
+
+### Development
+
+The card is written in TypeScript with Lit and bundled with Rollup into
+`dist/utilities-email-tracker-card.js`. The built file is committed, so rebuild
+before committing source changes.
+
+```bash
+npm ci            # install dependencies
+npm run build     # build dist/utilities-email-tracker-card.js (npm run watch to rebuild on change)
+npm run check     # typecheck, lint and build
+```
 
 ---
 
