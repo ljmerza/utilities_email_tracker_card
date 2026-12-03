@@ -158,3 +158,18 @@ export function collectBills(
 
   return filtered;
 }
+
+const DATE_ONLY_RE = /^(\d{4})-(\d{2})-(\d{2})$/;
+
+/**
+ * `new Date('2026-12-20')` is UTC midnight, which shows as the previous day west of UTC.
+ * Bare YYYY-MM-DD values are calendar dates, so build them as local midnight instead.
+ * Anything else (full timestamps) is passed to the Date constructor unchanged.
+ */
+export function parseBillDate(value: unknown): Date {
+  const match = typeof value === 'string' ? DATE_ONLY_RE.exec(value.trim()) : null;
+  if (match) {
+    return new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3]));
+  }
+  return new Date(value as string);
+}

@@ -9,6 +9,7 @@ import {
   collectBills,
   isBillField,
   normalizeFields,
+  parseBillDate,
 } from './bills';
 import type { LovelaceGridOptions } from './lovelace';
 import { cardStyles } from './styles';
@@ -231,7 +232,7 @@ export class UtilitiesEmailTrackerCard extends LitElement {
     if (iso) {
       try {
         const locale = this.hass?.locale?.language || 'en';
-        const formatted = new Date(iso as string);
+        const formatted = parseBillDate(iso);
         if (!Number.isNaN(formatted.getTime())) {
           return new Intl.DateTimeFormat(locale, {
             year: 'numeric',
