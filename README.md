@@ -79,3 +79,15 @@ address to target the correct bill.
 
 The card automatically formats dates using your Home Assistant locale and
 displays the first matching bill based on your filter or index.
+
+### Development
+
+The card is written in TypeScript with Lit and bundled with Rollup into
+`dist/utilities-email-tracker-card.js`. The built file is committed, so rebuild
+before committing source changes.
+
+```bash
+npm ci            # install dependencies
+npm run build     # build dist/utilities-email-tracker-card.js (npm run watch to rebuild on change)
+npm run check     # typecheck, lint and build
+```
