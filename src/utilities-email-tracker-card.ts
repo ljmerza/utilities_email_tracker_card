@@ -262,7 +262,8 @@ export class UtilitiesEmailTrackerCard extends LitElement {
     if (typeof numeric === 'number') {
       try {
         const locale = this.hass?.locale?.language || 'en';
-        const currency = this.hass?.locale?.currency || 'USD';
+        // HA keeps the currency in hass.config (core config), not in hass.locale.
+        const currency = this.hass?.config?.currency || 'USD';
         return new Intl.NumberFormat(locale, { style: 'currency', currency }).format(numeric);
       } catch {
         return `${numeric}`;

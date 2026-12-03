@@ -24,10 +24,9 @@ export interface HomeAssistant {
   localize(key: string, ...args: unknown[]): string;
 }
 
-/** `hass.locale` fields this card reads. `currency` is read for parity with the original card. */
+/** `hass.locale` fields this card reads. */
 export interface HassLocale {
   language?: string;
-  currency?: string;
 }
 
 /**
