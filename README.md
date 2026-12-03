@@ -1,9 +1,17 @@
 ## Utilities Email Tracker Card
 
-[![HACS Custom](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://github.com/hacs/integration)
-[![Validate](https://github.com/ljmerza/utilities_email_tracker_card/actions/workflows/validate.yml/badge.svg)](https://github.com/ljmerza/utilities_email_tracker_card/actions/workflows/validate.yml)
-[![Release](https://github.com/ljmerza/utilities_email_tracker_card/actions/workflows/release.yaml/badge.svg)](https://github.com/ljmerza/utilities_email_tracker_card/actions/workflows/release.yaml)
-[![GitHub release](https://img.shields.io/github/v/release/ljmerza/utilities_email_tracker_card)](https://github.com/ljmerza/utilities_email_tracker_card/releases)
+<p align="center">
+<img src="https://img.shields.io/github/stars/ljmerza/utilities_email_tracker_card?style=for-the-badge&label=Stars&color=orange" alt="Stars">
+<a href="https://github.com/ljmerza/utilities_email_tracker_card/releases"><img src="https://img.shields.io/github/downloads/ljmerza/utilities_email_tracker_card/total?style=for-the-badge&label=Downloads&color=blue" alt="Downloads"></a>
+<a href="https://github.com/ljmerza/utilities_email_tracker_card/releases/latest"><img src="https://img.shields.io/github/v/release/ljmerza/utilities_email_tracker_card?style=for-the-badge&color=purple" alt="Version"></a>
+<a href="https://github.com/ljmerza/utilities_email_tracker_card/actions/workflows/release.yaml"><img src="https://img.shields.io/github/actions/workflow/status/ljmerza/utilities_email_tracker_card/release.yaml?style=for-the-badge&label=Build" alt="Build"></a>
+<a href="https://github.com/ljmerza/utilities_email_tracker_card/blob/main/LICENSE"><img src="https://img.shields.io/github/license/ljmerza/utilities_email_tracker_card?style=for-the-badge&label=License&color=green" alt="License"></a>
+<a href="https://github.com/hacs/integration"><img src="https://img.shields.io/badge/HACS-Custom-41BDF5?style=for-the-badge" alt="HACS Custom"></a>
+</p>
+
+<p align="center">
+<a href="https://www.buymeacoffee.com/JMISm06AD"><img src="https://img.shields.io/badge/Buy%20Me%20A%20Coffee-FFDD00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=black" alt="Buy Me A Coffee"></a>
+</p>
 
 A minimal Lovelace card for surfacing the most recent bill discovered by the
 Utilities Email Tracker integration. The card highlights the provider, masked
@@ -71,21 +79,3 @@ address to target the correct bill.
 
 The card automatically formats dates using your Home Assistant locale and
 displays the first matching bill based on your filter or index.
-
-### Development
-
-The card is written in TypeScript with Lit and bundled with Rollup into
-`dist/utilities-email-tracker-card.js`. The built file is committed, so rebuild
-before committing source changes.
-
-```bash
-npm ci            # install dependencies
-npm run build     # build dist/utilities-email-tracker-card.js (npm run watch to rebuild on change)
-npm run check     # typecheck, lint and build
-```
-
----
-
-Enjoy my work? Help me out for a couple of :beers: or a :coffee:!
-
-<a href="https://www.buymeacoffee.com/JMISm06AD"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me A Coffee" height="41" width="174"></a>
