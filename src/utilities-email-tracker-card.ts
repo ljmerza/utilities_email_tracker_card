@@ -1,6 +1,6 @@
 import { LitElement, html, nothing } from 'lit';
 import type { TemplateResult } from 'lit';
-import { customElement, property, state } from 'lit/decorators.js';
+import { property, state } from 'lit/decorators.js';
 import { version } from '../package.json';
 import {
   DEFAULT_FIELDS,
@@ -32,14 +32,16 @@ console.info(
 );
 
 window.customCards = window.customCards ?? [];
-window.customCards.push({
-  type: CARD_TYPE,
-  name: 'Utilities Email Tracker Card',
-  description:
-    'Display the most recent utility bill parsed by the Utilities Email Tracker integration.',
-  preview: true,
-  documentationURL: 'https://github.com/ljmerza/utilities_email_tracker_card',
-});
+if (!window.customCards.some((card) => card.type === CARD_TYPE)) {
+  window.customCards.push({
+    type: CARD_TYPE,
+    name: 'Utilities Email Tracker Card',
+    description:
+      'Display the most recent utility bill parsed by the Utilities Email Tracker integration.',
+    preview: true,
+    documentationURL: 'https://github.com/ljmerza/utilities_email_tracker_card',
+  });
+}
 
 type HassWithLocale = HomeAssistant & { locale?: HassLocale };
 
@@ -64,7 +66,6 @@ const FORM_HELPERS: Record<string, string> = {
   bill_index: 'Select a specific bill (0 = newest). Leave blank to show all.',
 };
 
-@customElement(CARD_TYPE)
 export class UtilitiesEmailTrackerCard extends LitElement {
   @property({ attribute: false }) hass?: HassWithLocale;
   @state() private _config?: NormalizedCardConfig;
@@ -274,6 +275,11 @@ export class UtilitiesEmailTrackerCard extends LitElement {
   }
 
   static styles = cardStyles;
+}
+
+// Guarded so loading the resource twice (e.g. different ?v= URLs) doesn't throw.
+if (!customElements.get(CARD_TYPE)) {
+  customElements.define(CARD_TYPE, UtilitiesEmailTrackerCard);
 }
 
 declare global {
